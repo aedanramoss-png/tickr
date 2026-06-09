@@ -12,7 +12,7 @@ const config: Config = {
           700: "#111a2e",
         },
         brand: {
-          DEFAULT: "#5eead4", // teal — Tickr accent
+          DEFAULT: "#5eead4", // teal — Taurel accent
           glow: "#2dd4bf",
           deep: "#0d9488",
         },

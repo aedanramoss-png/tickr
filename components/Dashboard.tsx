@@ -94,22 +94,17 @@ function BrandHeader({ mock }: { mock?: boolean }) {
     <header className="flex items-center justify-between py-6">
       <div className="flex items-center gap-2.5">
         <div className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-white/[0.03] glow-brand">
-          <svg width="22" height="22" viewBox="0 0 46 46" fill="none" aria-hidden>
-            <polyline
-              points="6,34 17,24 25,29 40,10"
-              fill="none"
-              stroke="#5eead4"
-              strokeWidth="3.4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              style={{ filter: "drop-shadow(0 0 4px rgba(45,212,191,0.7))" }}
-            />
-            <circle cx="40" cy="10" r="3.2" fill="#5eead4" />
+          <svg width="24" height="21" viewBox="0 0 140 120" fill="none" aria-hidden style={{ filter: "drop-shadow(0 0 4px rgba(45,212,191,0.7))" }}>
+            <path d="M54 42 C42 47 27 44 19 35 C14 30 14 23 18 16" stroke="#5eead4" strokeWidth="9" strokeLinecap="round" fill="none" />
+            <path d="M86 42 C98 47 113 44 121 35 C126 30 126 23 122 16" stroke="#5eead4" strokeWidth="9" strokeLinecap="round" fill="none" />
+            <path d="M50 46 C48 34 56 30 70 30 C84 30 92 34 90 46 C88 56 86 62 83 70 C80 84 76 96 70 98 C64 96 60 84 57 70 C54 62 52 56 50 46 Z" fill="rgba(45,212,191,0.14)" stroke="#5eead4" strokeWidth="5" />
+            <circle cx="60" cy="58" r="4.5" fill="#fcd34d" />
+            <circle cx="80" cy="58" r="4.5" fill="#fcd34d" />
           </svg>
         </div>
         <span className="font-display text-xl font-bold tracking-tight">
           <span className="text-brand">T</span>
-          <span className="text-white">ickr</span>
+          <span className="text-white">aurel</span>
         </span>
       </div>
 
@@ -145,7 +140,7 @@ function Footer({ mock }: { mock?: boolean }) {
   return (
     <footer className="mt-12 border-t border-white/5 pt-6 text-center">
       <p className="text-xs leading-relaxed text-slate-500">
-        Tickr blends index performance, volatility, and news sentiment into a single
+        Taurel blends index performance, volatility, and news sentiment into a single
         market-strength score.{" "}
         {mock && (
           <span className="text-slate-400">

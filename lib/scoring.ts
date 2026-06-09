@@ -1,5 +1,5 @@
 // ============================================================
-//  Tickr scoring model
+//  Taurel scoring model
 // ------------------------------------------------------------
 //  Turns raw market signals into a single `marketStrengthScore`
 //  on a 0..100 scale:

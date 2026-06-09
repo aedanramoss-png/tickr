@@ -1,8 +1,8 @@
 {
-  "name": "tickr",
+  "name": "taurel",
   "version": "0.1.0",
   "private": true,
-  "description": "Tickr — a premium financial-market sentiment dashboard with a live market-strength dial.",
+  "description": "Taurel — a premium financial-market sentiment dashboard with a live market-strength dial.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

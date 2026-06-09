@@ -13,7 +13,7 @@ export async function GET() {
       headers: { "Cache-Control": "no-store, max-age=0" },
     });
   } catch (err) {
-    console.error("[tickr] /api/market failed:", err);
+    console.error("[taurel] /api/market failed:", err);
     return NextResponse.json(
       { error: "Failed to build market snapshot" },
       { status: 500 }

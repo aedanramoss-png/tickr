@@ -48,11 +48,11 @@ function useMock(): boolean {
  * shared store is configured). Persisted on globalThis to survive HMR.
  */
 const globalForCache = globalThis as unknown as {
-  __tickrSummaries?: Map<string, DailySummary>;
+  __taurelSummaries?: Map<string, DailySummary>;
 };
 const localSummaries: Map<string, DailySummary> =
-  globalForCache.__tickrSummaries ?? new Map();
-globalForCache.__tickrSummaries = localSummaries;
+  globalForCache.__taurelSummaries ?? new Map();
+globalForCache.__taurelSummaries = localSummaries;
 
 export async function getSnapshot(now: Date = new Date()): Promise<MarketSnapshot> {
   const sessionOpen = currentSessionOpen(now);
@@ -75,7 +75,7 @@ export async function getSnapshot(now: Date = new Date()): Promise<MarketSnapsho
       note =
         "Live data unavailable (missing keys or provider error) — showing mock data. " +
         "Check the server logs and .env.local.";
-      console.warn("[tickr] live fetch failed, falling back to mock:", err);
+      console.warn("[taurel] live fetch failed, falling back to mock:", err);
       liveSignals = getMockSignals(tradingDay, LIVE_JITTER);
     }
   }
@@ -106,7 +106,7 @@ async function getOrCreateDailySummary(
   mock: boolean,
   liveSignals: MarketSignals
 ): Promise<DailySummary> {
-  const key = `tickr:summary:${tradingDay}`;
+  const key = `taurel:summary:${tradingDay}`;
 
   // 1. fast per-instance path
   const local = localSummaries.get(tradingDay);
@@ -124,7 +124,7 @@ async function getOrCreateDailySummary(
         return parsed;
       }
     } catch (err) {
-      console.warn("[tickr] shared store read failed (using memory):", err);
+      console.warn("[taurel] shared store read failed (using memory):", err);
     }
   }
 
@@ -152,7 +152,7 @@ async function getOrCreateDailySummary(
         }
       }
     } catch (err) {
-      console.warn("[tickr] shared store write failed (using memory):", err);
+      console.warn("[taurel] shared store write failed (using memory):", err);
     }
   }
 
@@ -296,7 +296,7 @@ async function fetchNewsSentiment(
         return { sentiment: average(headlines.map((h) => h.sentiment)), headlines };
       }
     } catch (err) {
-      console.warn("[tickr] marketaux failed, falling back to finnhub news:", err);
+      console.warn("[taurel] marketaux failed, falling back to finnhub news:", err);
     }
   }
 

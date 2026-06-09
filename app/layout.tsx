@@ -15,19 +15,19 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Tickr — Market Strength, at a glance",
+  title: "Taurel — Market Strength, at a glance",
   description:
-    "Tickr reads the market's pulse — major indices, volatility, and news sentiment — into a single live market-strength dial, with a daily written outlook.",
+    "Taurel reads the market's pulse — major indices, volatility, and news sentiment — into a single live market-strength dial, with a daily written outlook.",
   keywords: [
     "market sentiment",
     "market strength",
     "stock market dial",
     "bullish bearish indicator",
-    "Tickr",
+    "Taurel",
   ],
-  authors: [{ name: "Tickr" }],
+  authors: [{ name: "Taurel" }],
   openGraph: {
-    title: "Tickr — Market Strength, at a glance",
+    title: "Taurel — Market Strength, at a glance",
     description:
       "A live market-strength dial blending price action, volatility, and news sentiment.",
     type: "website",

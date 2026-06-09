@@ -7,7 +7,7 @@ interface IntroAnimationProps {
   onComplete: () => void;
 }
 
-const WORD = "Tickr";
+const WORD = "Taurel";
 
 export default function IntroAnimation({ onComplete }: IntroAnimationProps) {
   const reduce = useReducedMotion();
@@ -48,37 +48,42 @@ export default function IntroAnimation({ onComplete }: IntroAnimationProps) {
       )}
 
       <div className="relative flex flex-col items-center">
-        {/* logo mark: a rising chart line that draws itself */}
+        {/* logo mark: the Taurel bull — paws, glares and snorts */}
         <motion.div
-          initial={{ opacity: 0, y: 8, scale: 0.9 }}
+          initial={{ opacity: 0, y: 8, scale: 0.85 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-6"
+          className="mb-5"
         >
-          <div className="relative grid h-20 w-20 place-items-center rounded-2xl border border-white/10 bg-white/[0.03] glow-brand">
-            <svg width="46" height="46" viewBox="0 0 46 46" fill="none">
-              <motion.polyline
-                points="6,34 17,24 25,29 40,10"
-                fill="none"
-                stroke="#5eead4"
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                initial={{ pathLength: 0, opacity: 0 }}
-                animate={{ pathLength: 1, opacity: 1 }}
-                transition={{ duration: reduce ? 0.3 : 1.1, ease: "easeInOut", delay: 0.2 }}
-                style={{ filter: "drop-shadow(0 0 6px rgba(45,212,191,0.8))" }}
-              />
-              <motion.circle
-                cx="40"
-                cy="10"
-                r="3.4"
-                fill="#5eead4"
-                initial={{ scale: 0, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ delay: reduce ? 0.3 : 1.2, type: "spring", stiffness: 320, damping: 14 }}
-                style={{ filter: "drop-shadow(0 0 8px rgba(45,212,191,1))" }}
-              />
+          <div className="bull-charge" style={{ filter: "drop-shadow(0 0 14px rgba(45,212,191,0.55))" }}>
+            <svg viewBox="0 0 140 120" width="104" height="90" fill="none" aria-hidden="true">
+              <defs>
+                <filter id="bsteam" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="1.6" />
+                </filter>
+              </defs>
+              {/* ears */}
+              <path d="M51 44 C42 40 35 43 36 51 C42 51 49 49 52 46 Z" fill="#5eead4" opacity="0.5" />
+              <path d="M89 44 C98 40 105 43 104 51 C98 51 91 49 88 46 Z" fill="#5eead4" opacity="0.5" />
+              {/* horns */}
+              <path className="bull-horn" d="M54 42 C42 47 27 44 19 35 C14 30 14 23 18 16" stroke="#5eead4" strokeWidth="7.5" strokeLinecap="round" fill="none" />
+              <path className="bull-horn" d="M86 42 C98 47 113 44 121 35 C126 30 126 23 122 16" stroke="#5eead4" strokeWidth="7.5" strokeLinecap="round" fill="none" style={{ animationDelay: "0.32s" }} />
+              {/* head */}
+              <path d="M50 46 C48 34 56 30 70 30 C84 30 92 34 90 46 C88 56 86 62 83 70 C80 84 76 96 70 98 C64 96 60 84 57 70 C54 62 52 56 50 46 Z" fill="rgba(45,212,191,0.08)" stroke="#5eead4" strokeWidth="3.5" />
+              {/* fierce brows */}
+              <path d="M53 53 L65 56" stroke="#5eead4" strokeWidth="2.5" strokeLinecap="round" fill="none" />
+              <path d="M87 53 L75 56" stroke="#5eead4" strokeWidth="2.5" strokeLinecap="round" fill="none" />
+              {/* eyes */}
+              <ellipse className="bull-eye" cx="60" cy="58" rx="3" ry="3.6" fill="#fcd34d" style={{ filter: "drop-shadow(0 0 5px #fcd34d)" }} />
+              <ellipse className="bull-eye" cx="80" cy="58" rx="3" ry="3.6" fill="#fcd34d" style={{ filter: "drop-shadow(0 0 5px #fcd34d)", animationDelay: "0.2s" }} />
+              {/* nostrils */}
+              <ellipse cx="64" cy="84" rx="2.6" ry="3.2" fill="rgba(230,237,246,0.6)" />
+              <ellipse cx="76" cy="84" rx="2.6" ry="3.2" fill="rgba(230,237,246,0.6)" />
+              {/* snorted steam */}
+              <g filter="url(#bsteam)">
+                <circle className="bull-snort" cx="62" cy="90" r="5" fill="rgba(204,251,241,0.85)" style={{ ["--sx" as string]: "-9px" }} />
+                <circle className="bull-snort" cx="78" cy="90" r="5" fill="rgba(204,251,241,0.85)" style={{ ["--sx" as string]: "9px", animationDelay: "0.55s" }} />
+              </g>
             </svg>
           </div>
         </motion.div>

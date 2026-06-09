@@ -1,5 +1,5 @@
 // ============================================================
-//  Shared types for the Tickr data + scoring layer
+//  Shared types for the Taurel data + scoring layer
 // ============================================================
 
 export type SentimentLabel =

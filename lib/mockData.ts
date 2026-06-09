@@ -154,7 +154,7 @@ function pickHeadlines(rng: () => number, sentiment: number): Headline[] {
   for (const h of pool) {
     if (seen.has(h.title)) continue;
     seen.add(h.title);
-    out.push({ ...h, source: "Tickr Newsroom (mock)", sentiment: clamp(h.sentiment, -1, 1) });
+    out.push({ ...h, source: "Taurel Newsroom (mock)", sentiment: clamp(h.sentiment, -1, 1) });
     if (out.length >= 5) break;
   }
   return out;
